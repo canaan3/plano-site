@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Plano · 登入 / 交接处</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' fill='%23F4F3EF'/%3E%3Cpath d='M23 23 H3 V3 H12.5 A5 5 0 0 1 12.5 13 H3' fill='none' stroke='%23101010' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=Instrument+Serif:ital@0;1&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F4F3EF; --paper-2:#EAE8E2; --paper-3:#FAFAF6;
+  --ink:#101010;
+  --ink-70:rgba(16,16,16,.70); --ink-45:rgba(16,16,16,.45);
+  --ink-25:rgba(16,16,16,.25); --ink-12:rgba(16,16,16,.12);
+  --line:rgba(16,16,16,.16); --line-strong:rgba(16,16,16,.32);
+  --red:#B23A22;
+  --mono:'IBM Plex Mono','SFMono-Regular',Consolas,'Liberation Mono',monospace;
+  --sans:'Noto Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif;
+  --serif:'Instrument Serif','Songti SC','SimSun',Georgia,serif;
+  --max:1360px; --pad:clamp(18px,4.4vw,64px);
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-weight:400;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  transition:background .5s;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:9998;opacity:.045;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+::selection{background:var(--ink);color:var(--paper)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+.mono{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-45)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ================= shell ================= */
+.shell{max-width:var(--max);margin:0 auto;padding:0 var(--pad);min-height:100vh;display:flex;flex-direction:column}
+.topbar{display:flex;align-items:center;justify-content:space-between;height:78px;flex:0 0 auto}
+.brand{display:flex;align-items:center;gap:11px}
+.brand svg{width:26px;height:26px;overflow:visible}
+.brand b{font-family:var(--mono);font-weight:500;font-size:15px;letter-spacing:.34em;margin-left:2px}
+.brand small{font-family:var(--mono);font-size:9px;letter-spacing:.18em;color:var(--ink-45);border-left:1px solid var(--line);padding-left:10px;margin-left:4px}
+.topmeta{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--ink-45);text-transform:uppercase}
+.dot{width:5px;height:5px;border-radius:50%;background:var(--ink);display:inline-block;animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.15}}
+
+.main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,.58fr);gap:clamp(24px,4vw,60px);align-items:stretch;padding-bottom:clamp(18px,3vw,34px)}
+
+/* ================= sheet / form ================= */
+.sheet{position:relative;padding:clamp(6px,1.6vw,22px) 0 10px;display:flex;flex-direction:column}
+.eyebrow{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;color:var(--ink-45);text-transform:uppercase;margin:0 0 18px}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--ink-45)}
+h1{font-size:clamp(32px,4.15vw,55px);line-height:1.04;letter-spacing:-.04em;font-weight:900;margin:0 0 16px;max-width:15ch}
+h1 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.02em}
+.sub{max-width:44ch;margin:0 0 30px;font-size:13.5px;line-height:1.9;color:var(--ink-70);font-weight:300}
+.sub b{font-weight:500;color:var(--ink)}
+
+.steps{display:flex;gap:22px;margin-bottom:9px}
+.steps span{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--ink-25);text-transform:uppercase;position:relative;padding-bottom:4px;transition:color .3s}
+.steps span::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--ink);transition:width .5s var(--ease)}
+.steps span.on{color:var(--ink)}
+.steps span.on::after{width:100%}
+.steps span.done{color:var(--ink-45)}
+.steps span.done::after{width:100%;background:var(--ink-25)}
+.progress{height:1px;background:var(--line);position:relative;margin-bottom:clamp(20px,2.6vw,34px)}
+.progress i{position:absolute;left:0;top:0;height:1px;background:var(--ink);width:33.333%;transition:width .7s var(--ease)}
+
+.step{display:none}
+.step.on{display:block}
+.step.on > *{animation:up .62s var(--ease) both}
+.step.on > *:nth-child(1){animation-delay:.02s}
+.step.on > *:nth-child(2){animation-delay:.06s}
+.step.on > *:nth-child(3){animation-delay:.1s}
+.step.on > *:nth-child(4){animation-delay:.14s}
+.step.on > *:nth-child(5){animation-delay:.18s}
+.step.on > *:nth-child(6){animation-delay:.22s}
+.step.on > *:nth-child(7){animation-delay:.26s}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* fields */
+.field{position:relative;padding:17px 0 13px;border-bottom:1px solid var(--line)}
+.field + .field{margin-top:6px}
+.field::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .55s var(--ease)}
+.field:focus-within::after{transform:scaleX(1)}
+.f-in{display:grid;grid-template-columns:38px 1fr;gap:10px;align-items:start}
+.fidx{font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--ink-25);padding-top:9px;transition:color .3s}
+.field:focus-within .fidx{color:var(--ink-45)}
+.flabel{display:block;font-size:10px;letter-spacing:.16em;color:var(--ink-45);margin:0 0 6px;text-transform:uppercase;transition:color .3s}
+.flabel b{color:var(--red);font-weight:400}
+.field input{width:100%;border:0;background:transparent;font:inherit;font-size:19px;font-weight:500;letter-spacing:-.01em;color:var(--ink);padding:3px 0 6px;outline:none;border-radius:0}
+.field input::placeholder{color:var(--ink-25);font-weight:300;font-size:15px;letter-spacing:0}
+.field.bad{border-bottom-color:var(--red)}
+.field.bad::after{background:var(--red);transform:scaleX(1)}
+.field.bad .flabel{color:var(--red)}
+.field.bad .fidx{color:var(--red)}
+.ferr{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s var(--ease);color:var(--red)}
+.ferr > span{overflow:hidden;font-family:var(--mono);font-size:10px;letter-spacing:.03em;line-height:1.7;padding-left:48px;transition:padding .3s}
+.field.bad .ferr,.check-wrap.bad .ferr{grid-template-rows:1fr}
+.field.bad .ferr > span,.check-wrap.bad .ferr > span{padding-top:7px}
+.shake{animation:shake .42s}
+@keyframes shake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(3px)}30%,50%,70%{transform:translateX(-4px)}40%,60%{transform:translateX(4px)}}
+
+/* buttons */
+.actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:clamp(20px,2.6vw,32px)}
+.btn{display:inline-flex;align-items:center;gap:12px;border:1px solid var(--ink);background:transparent;color:var(--ink);
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;padding:13px 24px;border-radius:999px;
+  transition:background .3s,color .3s,opacity .3s;white-space:nowrap}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn--solid{background:var(--ink);color:var(--paper)}
+.btn--solid:hover{background:transparent;color:var(--ink)}
+.btn i{font-style:normal;transition:transform .3s var(--ease)}
+.btn:hover i{transform:translateX(5px)}
+.btn[disabled]{opacity:.3;cursor:not-allowed}
+.btn[disabled]:hover{background:transparent;color:var(--ink)}
+.btn--solid[disabled]:hover{background:var(--ink);color:var(--paper)}
+.hint{font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--ink-25);text-transform:uppercase}
+.link{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-70);border-bottom:1px solid var(--ink-25);padding-bottom:3px;transition:color .25s,border-color .25s}
+.link:hover{color:var(--ink);border-color:var(--ink)}
+.link[disabled]{opacity:.4;cursor:not-allowed}
+.link[disabled]:hover{color:var(--ink-45);border-color:var(--ink-25)}
+
+/* ================= notice ================= */
+.notice{border:1px solid var(--line-strong);background:var(--paper-3);position:relative;margin:20px 0 6px;box-shadow:0 24px 40px -38px rgba(16,16,16,.8)}
+.notice-head{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--paper-2)}
+.notice-head .mono{font-size:9px;letter-spacing:.16em}
+.stamp{font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--red);border:1px solid var(--red);padding:3px 7px;transform:rotate(-3.5deg);text-transform:uppercase}
+.notice h3{margin:0;padding:16px 15px 8px;font-size:16px;line-height:1.5;letter-spacing:-.01em;font-weight:700}
+.notice-body{max-height:clamp(168px,24vh,228px);overflow:auto;padding:0 15px 14px;scrollbar-width:thin;scrollbar-color:var(--ink-25) transparent;overscroll-behavior:contain}
+.notice-body::-webkit-scrollbar{width:3px}
+.notice-body::-webkit-scrollbar-thumb{background:var(--ink-25)}
+.notice-body p{margin:0 0 11px;font-size:12.5px;line-height:1.95;color:var(--ink-70);font-weight:300}
+.notice-body p strong{font-weight:500;color:var(--ink)}
+.notice-body .sign{font-family:var(--serif);font-style:italic;font-size:14px;color:var(--ink);margin-top:6px}
+.notice-fade{position:absolute;left:0;right:0;bottom:30px;height:46px;background:linear-gradient(to bottom,rgba(250,250,246,0),var(--paper-3));pointer-events:none;transition:opacity .4s,bottom .35s var(--ease)}
+.notice.done .notice-fade{opacity:0;bottom:0}
+.scroll-hint{position:relative;height:30px;display:flex;align-items:center;justify-content:center;gap:6px;font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--ink-70);background:var(--paper-3);border-top:1px solid var(--line);text-transform:uppercase;overflow:hidden;transition:height .35s var(--ease),opacity .28s,border-color .3s}
+.scroll-hint::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:var(--p,0%);background:var(--ink);transition:width .2s linear}
+.scroll-hint b{font-weight:400;display:inline-block;animation:nudge 1.9s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(0);opacity:.55}50%{transform:translateY(3px);opacity:1}}
+.notice.done .scroll-hint{height:0;opacity:0;border-top-color:transparent}
+
+.check-wrap{margin-top:12px}
+.check{display:flex;gap:11px;align-items:flex-start;cursor:pointer;user-select:none}
+.check input{position:absolute;opacity:0;width:1px;height:1px}
+.check .box{width:17px;height:17px;flex:0 0 auto;margin-top:2px;border:1px solid var(--ink-45);position:relative;transition:background .2s,border-color .2s}
+.check .box svg{position:absolute;inset:0;margin:auto;width:11px;height:11px;opacity:0;transition:opacity .18s}
+.check input:checked + .box{background:var(--ink);border-color:var(--ink)}
+.check input:checked + .box svg{opacity:1}
+.check input:focus-visible + .box{outline:2px solid var(--ink);outline-offset:2px}
+.check input:disabled + .box{opacity:.3}
+.check input:disabled ~ .ctext{opacity:.45}
+.ctext{font-size:12px;line-height:1.8;color:var(--ink-70);font-weight:300}
+.ctext u{text-decoration:none;border-bottom:1px solid var(--ink-25)}
+
+/* phone row */
+.phone-row{display:flex;gap:14px;align-items:flex-end}
+.phone-row .field{flex:1;margin:0}
+.phone-row .btn{flex:0 0 auto;margin-bottom:12px;padding:11px 16px;font-size:9.5px}
+
+/* ================= code ================= */
+.code-row{display:flex;gap:10px;margin:26px 0 0}
+.code-in{width:clamp(40px,5.2vw,58px);height:clamp(54px,6.6vw,72px);text-align:center;font-family:var(--mono);font-size:clamp(20px,2.4vw,26px);font-weight:400;
+  border:1px solid var(--line-strong);background:transparent;color:var(--ink);outline:none;border-radius:0;transition:border-color .2s,background .2s,box-shadow .2s}
+.code-in::placeholder{color:var(--ink-12)}
+.code-in:focus{border-color:var(--ink);background:var(--paper-3);box-shadow:0 0 0 3px rgba(16,16,16,.05)}
+.code-in.filled{border-color:var(--ink)}
+.code-row.bad .code-in{border-color:var(--red);animation:shake .42s}
+.code-msg{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s var(--ease)}
+.code-msg > span{overflow:hidden;font-family:var(--mono);font-size:10px;letter-spacing:.03em;color:var(--red);line-height:1.7}
+.code-msg.on{grid-template-rows:1fr}
+.code-msg.on > span{padding-top:10px}
+.code-meta{display:flex;align-items:center;justify-content:flex-start;gap:26px;margin-top:12px;flex-wrap:wrap}
+.code-state{font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--ink-45);text-transform:uppercase}
+.code-state b{color:var(--ink);font-weight:500}
+.backline{margin-top:26px;display:flex;gap:20px;flex-wrap:wrap}
+
+/* ================= door panel ================= */
+.door{
+  position:relative;background:var(--ink);color:var(--paper);overflow:hidden;
+  min-height:calc(100vh - 190px);display:flex;flex-direction:column;justify-content:space-between;
+  padding:clamp(16px,2vw,26px);isolation:isolate;
+}
+.door::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;
+  background:radial-gradient(120% 70% at 50% 8%,rgba(244,243,239,.16),transparent 62%),
+             linear-gradient(180deg,rgba(244,243,239,.05),transparent 30%)}
+.door-top{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:8.5px;letter-spacing:.18em;color:rgba(244,243,239,.45);text-transform:uppercase}
+.door-art{flex:1;display:flex;align-items:center;justify-content:center;padding:18px 0;position:relative}
+.door-svg{width:100%;max-width:330px;height:auto;color:var(--paper);overflow:visible}
+.door-svg .ln{fill:none;stroke:currentColor;stroke-width:1;vector-effect:non-scaling-stroke}
+.door-svg .dim{fill:none;stroke:currentColor;stroke-width:.6;stroke-dasharray:2 3;vector-effect:non-scaling-stroke}
+.door-svg text{font-family:var(--mono);font-size:7.5px;letter-spacing:.14em;fill:currentColor;opacity:.42}
+.slit{animation:breathe 5.5s ease-in-out infinite;transform-origin:center}
+@keyframes breathe{0%,100%{opacity:.55;transform:scaleX(1)}50%{opacity:1;transform:scaleX(1.9)}}
+.door-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.door-foot .mono{color:rgba(244,243,239,.45);font-size:8.5px}
+.door-foot b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:15px;letter-spacing:.01em;color:rgba(244,243,239,.8)}
+.vertical{writing-mode:vertical-rl;font-family:var(--mono);font-size:8px;letter-spacing:.32em;color:rgba(244,243,239,.28);text-transform:uppercase}
+
+/* ================= footer ================= */
+.foot{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0 20px;border-top:1px solid var(--line);flex-wrap:wrap}
+.foot .mono{font-size:8.5px;letter-spacing:.14em}
+.foot-r{display:flex;gap:18px;align-items:center}
+
+/* ================= toast ================= */
+.sms{position:fixed;top:18px;left:50%;z-index:1200;width:min(352px,calc(100vw - 28px));
+  transform:translate(-50%,-150%);opacity:0;pointer-events:none;
+  transition:transform .6s var(--ease),opacity .35s ease}
+.sms.in{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.sms-card{background:var(--ink);color:var(--paper);border:1px solid var(--ink);position:relative;overflow:hidden;
+  box-shadow:0 30px 70px -34px rgba(0,0,0,.7),0 0 0 1px rgba(244,243,239,.06) inset}
+.sms-head{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-bottom:1px solid rgba(244,243,239,.16)}
+.sms-tag{display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:8px;letter-spacing:.2em;color:rgba(244,243,239,.6);text-transform:uppercase}
+.sms-tag i{width:5px;height:5px;border-radius:50%;background:var(--red);animation:pulse 1.6s infinite}
+.sms-x{font-family:var(--mono);font-size:14px;line-height:1;color:rgba(244,243,239,.45);padding:2px 4px;transition:color .2s}
+.sms-x:hover{color:var(--paper)}
+.sms-body{padding:13px 12px 12px}
+.sms-lbl{margin:0 0 6px;font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;color:rgba(244,243,239,.5);text-transform:uppercase}
+.sms-code{margin:0;font-family:var(--mono);font-size:30px;font-weight:500;letter-spacing:.3em;line-height:1.1;text-indent:.3em;color:var(--paper)}
+.sms-note{margin:8px 0 0;font-size:9.5px;letter-spacing:.02em;color:rgba(244,243,239,.4)}
+.sms-foot{display:flex;justify-content:space-between;padding:0 12px 9px;font-family:var(--mono);font-size:8px;letter-spacing:.14em;color:rgba(244,243,239,.45);text-transform:uppercase}
+.sms-bar{height:2px;background:rgba(244,243,239,.14)}
+.sms-bar i{display:block;height:2px;width:100%;background:var(--red)}
+
+/* ================= veil ================= */
+.veil{position:fixed;inset:0;z-index:2000;background:var(--ink);display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .5s ease}
+.veil.in{opacity:1;pointer-events:auto}
+.veil-in{text-align:center;transform:translateY(10px);transition:transform .7s var(--ease)}
+.veil.in .veil-in{transform:none}
+.veil-in .mono{color:rgba(244,243,239,.5);font-size:9px;letter-spacing:.36em}
+.veil-line{width:0;height:1px;background:rgba(244,243,239,.4);margin:18px auto;transition:width .9s var(--ease) .1s}
+.veil.in .veil-line{width:180px}
+.veil-name{font-family:var(--serif);font-style:italic;font-size:clamp(28px,5vw,44px);color:var(--paper);letter-spacing:-.01em;min-height:1.2em}
+
+/* ================= hub ================= */
+.hub{display:none;min-height:100vh;flex-direction:column;max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+body.hub-open{background:var(--paper-2)}
+body.hub-open .shell{display:none}
+body.hub-open .hub{display:flex;animation:up .8s var(--ease) both}
+.hub-top{display:flex;align-items:center;justify-content:space-between;height:78px;gap:16px;border-bottom:1px solid var(--line)}
+.who{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.who .dot{background:var(--ink)}
+.who b{font-size:12px;font-weight:500;letter-spacing:.02em}
+.who .mono{font-size:9px;letter-spacing:.04em;text-transform:none}
+.who .sep{width:1px;height:12px;background:var(--line)}
+.who button{font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-45);border-bottom:1px solid var(--ink-12);padding-bottom:2px;transition:.25s}
+.who button:hover{color:var(--ink);border-color:var(--ink)}
+
+.hub-body{flex:1;padding:clamp(28px,4.6vw,60px) 0 clamp(24px,3vw,40px)}
+.hub-eyebrow{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:9px;letter-spacing:.22em;color:var(--ink-45);text-transform:uppercase;margin:0 0 18px}
+.hub-eyebrow::before{content:"";width:26px;height:1px;background:var(--ink-45)}
+.hub h2{font-size:clamp(30px,4.6vw,62px);line-height:1.03;letter-spacing:-.04em;font-weight:900;margin:0 0 14px;max-width:18ch}
+.hub h2 em{font-family:var(--serif);font-style:italic;font-weight:400}
+.hub-sub{max-width:56ch;margin:0 0 clamp(26px,3.4vw,44px);font-size:13px;line-height:1.85;color:var(--ink-70);font-weight:300}
+.hub-sub b{font-weight:500;color:var(--ink)}
+
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:0;position:relative;border:1px solid var(--line-strong);background:var(--paper)}
+.door-card{position:relative;padding:clamp(20px,2.4vw,32px);display:flex;flex-direction:column;min-height:clamp(340px,44vh,430px);
+  transition:background .45s,opacity .45s;overflow:hidden}
+.door-card.market{border-right:1px solid var(--line-strong);background:var(--paper)}
+.door-card.studio{background:var(--ink);color:var(--paper)}
+.doors:hover .door-card{opacity:.72}
+.doors .door-card:hover{opacity:1}
+.door-card.market:hover{background:var(--paper-3)}
+.dc-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:auto}
+.door-card .mono{font-size:8.5px;letter-spacing:.2em}
+.door-card.studio .mono{color:rgba(244,243,239,.45)}
+.dc-no{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--ink-25)}
+.door-card.studio .dc-no{color:rgba(244,243,239,.3)}
+.door-card h3{font-size:clamp(26px,2.6vw,34px);font-weight:900;letter-spacing:-.03em;margin:0 0 8px;line-height:1.1}
+.door-card p{margin:0 0 20px;font-size:11.5px;line-height:1.8;color:var(--ink-70);font-weight:300;max-width:32ch}
+.door-card.studio p{color:rgba(244,243,239,.6)}
+.dc-art{height:clamp(96px,14vh,128px);display:flex;align-items:center;gap:10px;margin-bottom:20px}
+.tile{flex:1;height:100%;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--paper-2);transition:.4s}
+.door-card.market:hover .tile{border-color:var(--ink-25);background:var(--paper)}
+.tile svg{width:26px;height:26px;stroke:var(--ink);fill:none;stroke-width:1.1}
+.tile span{font-family:var(--mono);font-size:7px;letter-spacing:.12em;color:var(--ink-45);text-transform:uppercase}
+.blueprint{width:100%;height:100%;border:1px solid rgba(244,243,239,.18);background-image:linear-gradient(rgba(244,243,239,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(244,243,239,.07) 1px,transparent 1px);background-size:18px 18px;display:flex;align-items:center;justify-content:center}
+.blueprint svg{width:82%;height:82%;stroke:rgba(244,243,239,.75);fill:none;stroke-width:1.1;vector-effect:non-scaling-stroke}
+.blueprint svg .fill{fill:rgba(244,243,239,.09);stroke:rgba(244,243,239,.5)}
+.dc-cta{display:flex;align-items:center;justify-content:space-between;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;border-top:1px solid var(--line);padding-top:12px;transition:.3s}
+.door-card.studio .dc-cta{border-color:rgba(244,243,239,.2)}
+.dc-cta i{font-style:normal;font-size:13px;transition:transform .35s var(--ease)}
+.door-card:hover .dc-cta i{transform:translateX(6px)}
+.dc-note{font-family:var(--mono);font-size:7.5px;letter-spacing:.1em;color:var(--ink-25);margin-top:7px;text-transform:uppercase}
+.door-card.studio .dc-note{color:rgba(244,243,239,.3)}
+
+.seam{position:absolute;top:0;bottom:0;left:50%;width:1px;background:var(--ink);transform:translateX(-50%);pointer-events:none}
+.seam span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;
+  background:var(--paper);border:1px solid var(--ink);display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:13px;color:var(--ink);transition:.45s var(--ease)}
+.doors:hover .seam span{width:56px;height:56px;background:var(--ink);color:var(--paper)}
+.hub-foot{display:flex;justify-content:space-between;align-items:center;padding:18px 0 26px;border-top:1px solid var(--line);gap:16px;flex-wrap:wrap}
+.hub-foot .mono{font-size:8px;letter-spacing:.12em}
+
+/* ================= responsive ================= */
+@media(max-width:1024px){
+  .main{grid-template-columns:minmax(0,1fr) minmax(280px,.5fr)}
+  .door-card h3{font-size:28px}
+}
+@media(max-width:880px){
+  .main{grid-template-columns:1fr;gap:26px;flex:0 0 auto}
+  .door{min-height:0;height:124px;padding:14px 18px;flex-direction:row;align-items:center;justify-content:space-between;gap:18px}
+  .door-top{display:none}
+  .door-art{padding:0;flex:0 0 auto;order:2}
+  .door-svg{width:84px}
+  .door-foot{flex-direction:column;align-items:flex-start;gap:5px}
+  .vertical{display:none}
+  .door-foot b{font-size:13px}
+  .hub h2{font-size:clamp(28px,7vw,40px)}
+  .doors{grid-template-columns:1fr}
+  .door-card.market{border-right:0;border-bottom:1px solid var(--line-strong)}
+  .door-card{min-height:0}
+  .dc-art{height:92px}
+  .seam{display:none}
+  .sms{top:10px}
+}
+@media(max-height:800px) and (min-width:881px){
+  .topbar{height:56px}
+  .sheet{padding-top:2px}
+  .eyebrow{margin-bottom:10px}
+  h1{font-size:clamp(26px,3vw,36px);margin-bottom:10px}
+  #s2 .sub{display:none}
+  .sub{margin-bottom:16px;font-size:12.5px;line-height:1.75}
+  .progress{margin-bottom:16px}
+  .field{padding:11px 0 9px}
+  .field input{font-size:17px}
+  .actions{margin-top:16px}
+  .notice{margin:14px 0 4px}
+  .notice-body{max-height:104px}
+  .notice h3{padding:10px 15px 5px;font-size:14.5px}
+  .code-in{height:56px;font-size:21px}
+  .code-row{margin-top:18px}
+  .foot{padding:8px 0 12px}
+  .door{min-height:calc(100vh - 168px);padding:16px 18px}
+  .door-art{padding:8px 0}
+  .door-svg{max-width:236px}
+  .hub-top{height:62px}
+  .hub-body{padding:22px 0 18px}
+  .hub-eyebrow{margin-bottom:12px}
+  .hub h2{font-size:clamp(26px,3.4vw,40px);margin-bottom:10px}
+  .hub-sub{margin-bottom:20px;font-size:12px;line-height:1.7}
+  .door-card{min-height:0;padding:18px 20px}
+  .door-card h3{font-size:24px;margin-bottom:6px}
+  .door-card p{font-size:11px;margin-bottom:12px}
+  .dc-art{height:64px;margin-bottom:12px}
+  .hub-foot{padding:10px 0 14px}
+  .step.on > *{animation-duration:.45s}
+}
+@media(max-width:520px){
+  .topbar{height:64px}
+  .brand small{display:none}
+  .topmeta{font-size:8px}
+  .f-in{grid-template-columns:26px 1fr;gap:8px}
+  .ferr > span{padding-left:34px}
+  .phone-row{flex-wrap:wrap}
+  .phone-row .btn{margin-bottom:14px}
+  .code-row{gap:6px}
+  .code-in{width:100%;height:52px;font-size:19px}
+  .actions{gap:12px}
+  .btn{padding:12px 20px}
+  .hub-top{height:auto;padding:14px 0;flex-wrap:wrap;gap:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms!important;transition-duration:.001ms!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ LOGIN SHELL ============ -->
+<div class="shell" id="shell">
+  <header class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 26 26" aria-hidden="true"><path d="M23 23 H3 V3 H12.5 A5 5 0 0 1 12.5 13 H3" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <b>PLANO</b>
+      <small>入口 / ENTRY</small>
+    </div>
+    <div class="topmeta"><span class="dot"></span> 演示环境 · 验证码不发送</div>
+  </header>
+
+  <div class="main">
+    <section class="sheet">
+      <div class="steps" id="steps">
+        <span class="on" data-s="1">01 身份</span>
+        <span data-s="2">02 通知</span>
+        <span data-s="3">03 验证</span>
+      </div>
+      <div class="progress"><i id="bar"></i></div>
+
+      <!-- STEP 1 -->
+      <div class="step on" id="s1">
+        <p class="eyebrow">Step 01 — Identity</p>
+        <h1>进门之前，<em>先登记。</em></h1>
+        <p class="sub">这里是 Plano 的入口。留下你的名字和邮箱——它们只用来在这台设备上称呼你，不会被发送到任何地方。</p>
+
+        <div class="field" id="f-name">
+          <div class="f-in">
+            <span class="fidx">01</span>
+            <span style="min-width:0">
+              <label class="flabel" for="in-name">你的名字 <b>*</b></label>
+              <input id="in-name" type="text" placeholder="例如：林小满" autocomplete="name" enterkeyhint="next">
+            </span>
+          </div>
+          <span class="ferr" id="e-name" role="alert"><span></span></span>
+        </div>
+
+        <div class="field" id="f-email">
+          <div class="f-in">
+            <span class="fidx">02</span>
+            <span style="min-width:0">
+              <label class="flabel" for="in-email">邮箱 <b>*</b></label>
+              <input id="in-email" type="email" placeholder="name@example.com" autocomplete="email" inputmode="email" enterkeyhint="go">
+            </span>
+          </div>
+          <span class="ferr" id="e-email" role="alert"><span></span></span>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn--solid" id="next1" type="button">继续 <i>→</i></button>
+          <span class="hint">Press Enter</span>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="step" id="s2">
+        <p class="eyebrow">Step 02 — Notice</p>
+        <h1>先读一页<em>通知。</em></h1>
+        <p class="sub">在进入交接处之前，请把这份关于软件更新的通知读完，并确认你已知晓。</p>
+
+        <article class="notice" id="notice">
+          <div class="notice-head">
+            <span class="mono">Notice / 2026.12.12</span>
+            <span class="stamp">公告</span>
+          </div>
+          <h3>关于 Plano 工作台开放内测的通知</h3>
+          <div class="notice-body" id="noticeBody" tabindex="0">
+            <p>各位内测用户：</p>
+            <p>Plano 工作台自 <strong>2026 年 12 月 12 日</strong> 起进入第二阶段内测。本次更新围绕一件事展开——更快地把一个空房间，变成一张可以照着搬家具的图。</p>
+            <p><strong>一、房间识别。</strong>上传一张照片，工作台会识别墙线、门窗与层高，并在数秒内生成可编辑的平面图。识别结果支持手动校正，标注误差控制在 2 厘米以内。</p>
+            <p><strong>二、双房间对照。</strong>新增 A / B 两个房间位。你可以把「现在的家」和「想搬去的家」放在同一块画布上，拖动家具时同步显示两侧的尺寸差异。</p>
+            <p><strong>三、离线可用。</strong>所有计算都在你的浏览器本地完成，照片不会上传到服务器。断网状态下，除在线素材库外，其余功能均可正常使用。</p>
+            <p><strong>四、商场打通。</strong>样板间里的家具、灯具与收纳件均标注真实尺寸，可直接拖进平面图。价格与库存为演示数据，不构成销售承诺。</p>
+            <p>内测期间，工作台免费开放。若遇到识别错误或排布异常，请通过工作台右下角的反馈入口告诉我们，并附上原图与房间朝向。</p>
+            <p>感谢你在这个还很粗糙的阶段，愿意先把家具搬进来。</p>
+            <p class="sign">— Plano 产品组</p>
+          </div>
+          <div class="notice-fade"></div>
+          <div class="scroll-hint" id="scrollHint">向下滚动阅读全文 <b>↓</b></div>
+        </article>
+
+        <div class="check-wrap" id="w-agree">
+          <label class="check">
+            <input type="checkbox" id="in-agree" disabled>
+            <span class="box" aria-hidden="true">
+              <svg viewBox="0 0 12 12"><path d="M1.5 6.4 L4.4 9.2 L10.5 2.8" fill="none" stroke="#F4F3EF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="ctext">我已阅读并同意上述《通知》与 <u>服务条款</u>，并知晓本页面为演示环境。</span>
+          </label>
+          <span class="ferr" id="e-agree" role="alert"><span></span></span>
+        </div>
+
+        <div class="phone-row">
+          <div class="field" id="f-phone">
+            <div class="f-in">
+              <span class="fidx">03</span>
+              <span style="min-width:0">
+                <label class="flabel" for="in-phone">手机号 <b>*</b></label>
+                <input id="in-phone" type="tel" placeholder="11 位手机号" autocomplete="tel" inputmode="numeric" maxlength="11">
+              </span>
+            </div>
+            <span class="ferr" id="e-phone" role="alert"><span></span></span>
+          </div>
+          <button class="btn" id="getCode" type="button">获取验证码</button>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn--solid" id="next2" type="button">继续 <i>→</i></button>
+          <button class="link" id="back1" type="button">← 返回上一步</button>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="step" id="s3">
+        <p class="eyebrow">Step 03 — Verify</p>
+        <h1>最后，<em>对一下码。</em></h1>
+        <p class="sub">验证码已生成并显示在屏幕上方，<b>20 秒后自动隐藏</b>。它只存在于这台设备，不会发到任何真实手机。</p>
+
+        <div class="code-row" id="codeRow">
+          <input class="code-in" inputmode="numeric" maxlength="1" aria-label="验证码第 1 位" autocomplete="one-time-code">
+          <input class="code-in" inputmode="numeric" maxlength="1" aria-label="验证码第 2 位">
+          <input class="code-in" inputmode="numeric" maxlength="1" aria-label="验证码第 3 位">
+          <input class="code-in" inputmode="numeric" maxlength="1" aria-label="验证码第 4 位">
+          <input class="code-in" inputmode="numeric" maxlength="1" aria-label="验证码第 5 位">
+          <input class="code-in" inputmode="numeric" maxlength="1" aria-label="验证码第 6 位">
+        </div>
+        <div class="code-msg" id="codeMsg"><span></span></div>
+
+        <div class="code-meta">
+          <span class="code-state" id="codeState">发往 <b id="phoneEcho">—</b></span>
+          <button class="link" id="resend" type="button">重新获取验证码</button>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn--solid" id="verify" type="button">核验并进入 <i>→</i></button>
+          <span class="hint">6 位数字</span>
+        </div>
+
+        <div class="backline">
+          <button class="link" id="back2" type="button">← 修改手机号</button>
+          <button class="link" id="back0" type="button">← 重新填写身份</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="door" aria-hidden="true">
+      <div class="door-top"><span>Threshold</span><span>00 / 03</span></div>
+      <div class="door-art">
+        <svg class="door-svg" viewBox="0 0 420 620">
+          <defs>
+            <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#F4F3EF" stop-opacity=".26"/>
+              <stop offset="1" stop-color="#F4F3EF" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="slitg" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#F4F3EF" stop-opacity="0"/>
+              <stop offset=".5" stop-color="#F4F3EF" stop-opacity=".95"/>
+              <stop offset="1" stop-color="#F4F3EF" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <line class="dim" x1="30" y1="520" x2="392" y2="520"/>
+          <rect class="ln" x="70" y="70" width="280" height="450" opacity=".32"/>
+          <rect x="108" y="108" width="204" height="412" fill="url(#glow)" opacity=".55"/>
+          <rect class="ln" x="108" y="108" width="204" height="412" opacity=".55"/>
+          <line class="slit" x1="210" y1="108" x2="210" y2="520" stroke="url(#slitg)" stroke-width="2"/>
+          <line class="ln" x1="70" y1="70" x2="108" y2="108" opacity=".22"/>
+          <line class="ln" x1="350" y1="70" x2="312" y2="108" opacity=".22"/>
+          <line class="ln" x1="70" y1="520" x2="108" y2="520" opacity=".22"/>
+          <line class="ln" x1="350" y1="520" x2="312" y2="520" opacity=".22"/>
+          <g opacity=".45">
+            <line class="dim" x1="42" y1="108" x2="42" y2="520"/>
+            <line class="dim" x1="38" y1="108" x2="46" y2="108"/>
+            <line class="dim" x1="38" y1="520" x2="46" y2="520"/>
+            <text x="30" y="320" transform="rotate(-90 30 320)" text-anchor="middle">2200</text>
+            <line class="dim" x1="108" y1="548" x2="312" y2="548"/>
+            <line class="dim" x1="108" y1="544" x2="108" y2="552"/>
+            <line class="dim" x1="312" y1="544" x2="312" y2="552"/>
+            <text x="210" y="566" text-anchor="middle">900</text>
+          </g>
+          <text x="210" y="46" text-anchor="middle">ENTRY / 01</text>
+        </svg>
+      </div>
+      <div class="door-foot">
+        <div>
+          <span class="mono">Access · P-0001</span>
+          <b>有人在外面。</b>
+        </div>
+        <span class="vertical">No signal required</span>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="foot">
+    <span class="mono">Plano · 本地演示 · 无需联网</span>
+    <div class="foot-r">
+      <span class="mono">版本 2.4 / 内测</span>
+      <span class="mono">© 2026</span>
+    </div>
+  </footer>
+</div>
+
+<!-- ============ HUB ============ -->
+<section class="hub" id="hub" aria-hidden="true">
+  <header class="hub-top">
+    <div class="brand">
+      <svg viewBox="0 0 26 26" aria-hidden="true"><path d="M23 23 H3 V3 H12.5 A5 5 0 0 1 12.5 13 H3" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <b>PLANO</b>
+      <small>交接处 / THRESHOLD</small>
+    </div>
+    <div class="who">
+      <span class="dot"></span>
+      <b id="hubName">—</b>
+      <span class="sep"></span>
+      <span class="mono" id="hubMail">—</span>
+      <span class="sep"></span>
+      <span class="mono" id="hubPhone">—</span>
+      <button id="logout" type="button">退出登录</button>
+    </div>
+  </header>
+
+  <div class="hub-body">
+    <p class="hub-eyebrow">Threshold — 交接处</p>
+    <h2>左边是商场，<br><em>右边是工作台。</em></h2>
+    <p class="hub-sub">身份已核验，<b id="hubName2">—</b>。你正站在两个空间之间：一边用来挑家具，一边用来把它们摆进房间。选一扇门，或只是站一会儿。</p>
+
+    <div class="doors">
+      <a class="door-card market" href="index.html">
+        <div class="dc-head"><span class="mono">A / Market</span><span class="dc-no">01</span></div>
+        <h3>商场</h3>
+        <p>样板间、家具、灯具与收纳件。每一件都标着真实尺寸，可以直接搬进平面图。</p>
+        <div class="dc-art">
+          <div class="tile">
+            <svg viewBox="0 0 32 32"><path d="M7 15 V13 a3 3 0 0 1 3-3 h12 a3 3 0 0 1 3 3 v2"/><path d="M5 15 h22 v8 H5z"/><path d="M7 23 v3 M25 23 v3"/></svg>
+            <span>座椅</span>
+          </div>
+          <div class="tile">
+            <svg viewBox="0 0 32 32"><path d="M16 4 v7"/><path d="M9 19 l3-8 h8 l3 8z"/><path d="M16 19 v9"/><path d="M11 28 h10"/></svg>
+            <span>灯具</span>
+          </div>
+          <div class="tile">
+            <svg viewBox="0 0 32 32"><path d="M7 5 h18 v22 H7z"/><path d="M7 12 h18 M7 19 h18"/><path d="M12 8 h2 M12 15 h2 M12 22 h2"/></svg>
+            <span>收纳</span>
+          </div>
+        </div>
+        <div class="dc-cta">进入商场 <i>→</i></div>
+        <span class="dc-note">Takes you to the Plano store</span>
+      </a>
+
+      <a class="door-card studio" href="index.html">
+        <div class="dc-head"><span class="mono">B / Studio</span><span class="dc-no">02</span></div>
+        <h3>工作台</h3>
+        <p>上传照片，识别墙线与门窗，把房间变成一张可编辑的平面图。所有计算都在你的浏览器里。</p>
+        <div class="dc-art">
+          <div class="blueprint">
+            <svg viewBox="0 0 320 180">
+              <rect x="10" y="10" width="300" height="160"/>
+              <line x1="120" y1="10" x2="120" y2="120"/>
+              <line x1="120" y1="120" x2="310" y2="120"/>
+              <line x1="120" y1="70" x2="200" y2="70"/>
+              <path d="M120 96 h24" stroke-dasharray="3 3"/>
+              <rect class="fill" x="140" y="24" width="86" height="34"/>
+              <rect class="fill" x="34" y="128" width="52" height="26"/>
+              <circle class="fill" cx="256" cy="146" r="16"/>
+              <path d="M10 10 h300" stroke-dasharray="4 4" opacity=".4"/>
+            </svg>
+          </div>
+        </div>
+        <div class="dc-cta">进入工作台 <i>→</i></div>
+        <span class="dc-note">进入站点后点击「打开工作台」</span>
+      </a>
+
+      <div class="seam"><span>⇄</span></div>
+    </div>
+  </div>
+
+  <footer class="hub-foot">
+    <span class="mono">Plano · 内测编号 P-0001 · 验证码由本机随机生成</span>
+    <span class="mono">身份已核验 / 2026.12.12</span>
+  </footer>
+</section>
+
+<!-- ============ VEIL ============ -->
+<div class="veil" id="veil" aria-hidden="true">
+  <div class="veil-in">
+    <div class="mono">Access granted</div>
+    <div class="veil-line"></div>
+    <div class="veil-name" id="veilName">—</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(s,r){ return (r||document).querySelector(s); };
+  var $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+
+  var state = {
+    step: 1,
+    name: '', email: '', phone: '',
+    code: '', codeExpiresAt: 0, sent: false,
+    cooldownEnd: 0, verified: false
+  };
+
+  var els = {
+    shell: $('#shell'), hub: $('#hub'), veil: $('#veil'),
+    steps: $$('#steps span'), bar: $('#bar'),
+    name: $('#in-name'), email: $('#in-email'), phone: $('#in-phone'),
+    agree: $('#in-agree'), notice: $('#notice'), noticeBody: $('#noticeBody'),
+    getCode: $('#getCode'), resend: $('#resend'),
+    codeRow: $('#codeRow'), codeMsg: $('#codeMsg'),
+    codeInputs: $$('.code-in'),
+    phoneEcho: $('#phoneEcho')
+  };
+
+  /* ---------------- field errors ---------------- */
+  var mapping = {
+    name:  { wrap: '#f-name',  err: '#e-name'  },
+    email: { wrap: '#f-email', err: '#e-email' },
+    phone: { wrap: '#f-phone', err: '#e-phone' },
+    agree: { wrap: '#w-agree', err: '#e-agree' }
+  };
+  function fieldEl(key){ return $(mapping[key].wrap); }
+  function setErr(key, msg){
+    var wrap = fieldEl(key), err = $(mapping[key].err);
+    if(!wrap || !err) return;
+    wrap.classList.add('bad');
+    err.firstElementChild.textContent = msg;
+    wrap.classList.remove('shake'); void wrap.offsetWidth; wrap.classList.add('shake');
+  }
+  function clearErr(key){
+    var wrap = fieldEl(key), err = $(mapping[key].err);
+    if(!wrap) return;
+    wrap.classList.remove('bad','shake');
+    if(err) err.firstElementChild.textContent = '';
+  }
+  function clearAllErrors(){ Object.keys(mapping).forEach(clearErr); hideCodeMsg(); }
+
+  /* ---------------- validation ---------------- */
+  function validName(v){ return v.trim().length > 0; }
+  function validEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()); }
+  function validPhone(v){ return /^1[3-9]\d{9}$/.test(v.trim().replace(/\s|-/g,'')); }
+
+  /* ---------------- steps ---------------- */
+  function goStep(n){
+    state.step = n;
+    $$('.step').forEach(function(el){ el.classList.remove('on'); });
+    var target = $('#s' + n); if(target) target.classList.add('on');
+    els.steps.forEach(function(s){
+      var i = Number(s.dataset.s);
+      s.classList.toggle('on', i === n);
+      s.classList.toggle('done', i < n);
+    });
+    els.bar.style.width = (n/3*100) + '%';
+    if(window.innerWidth < 880) $('#shell').scrollIntoView({behavior:'smooth',block:'start'});
+    else window.scrollTo({top:0,behavior:'smooth'});
+    setTimeout(function(){
+      var first = target && target.querySelector('input:not([type=checkbox]):not([disabled])');
+      if(first && window.innerWidth > 880) first.focus({preventScroll:true});
+      if(n === 2){ initNotice(); setTimeout(initNotice, 120); }
+    }, 320);
+  }
+
+  /* ---------------- step 1 ---------------- */
+  function submitStep1(){
+    clearErr('name'); clearErr('email');
+    var ok = true;
+    if(!validName(els.name.value)){ setErr('name','请填写你的名字'); ok = false; }
+    if(!validEmail(els.email.value)){
+      setErr('email', els.email.value.trim() ? '邮箱格式不正确，例如 name@example.com' : '请填写邮箱地址');
+      ok = false;
+    }
+    if(!ok){
+      var firstBad = $('.field.bad');
+      if(firstBad) firstBad.scrollIntoView({behavior:'smooth',block:'center'});
+      return;
+    }
+    state.name = els.name.value.trim();
+    state.email = els.email.value.trim();
+    goStep(2);
+  }
+
+  /* ---------------- notice scroll ---------------- */
+  var noticeUnlocked = false;
+  function unlockNotice(){
+    if(noticeUnlocked) return;
+    noticeUnlocked = true;
+    els.notice.classList.add('done');
+    els.agree.disabled = false;
+    $('#scrollHint').textContent = '已读完，可以勾选了 ✓';
+  }
+  function checkNoticeScroll(){
+    var b = els.noticeBody;
+    var max = b.scrollHeight - b.clientHeight;
+    var pct = max > 0 ? Math.min(100, (b.scrollTop / max) * 100) : 100;
+    $('#scrollHint').style.setProperty('--p', pct + '%');
+    if(max - b.scrollTop < 12) unlockNotice();
+  }
+  els.noticeBody.addEventListener('scroll', checkNoticeScroll, {passive:true});
+
+  /* ---------------- code toast ---------------- */
+  var toast = null, tickId = null, toastStart = 0;
+  var TOAST_MS = 20000;       // 显示 20 秒
+  var CODE_TTL = 120000;      // 两分钟内可校验
+  var toastUntil = 0;
+
+  function buildToast(){
+    var el = document.createElement('div');
+    el.className = 'sms';
+    el.setAttribute('role','status');
+    el.setAttribute('aria-live','polite');
+    el.innerHTML =
+      '<div class="sms-card">' +
+        '<div class="sms-head">' +
+          '<span class="sms-tag"><i></i> Simulated SMS</span>' +
+          '<button class="sms-x" type="button" aria-label="关闭验证码提示">×</button>' +
+        '</div>' +
+        '<div class="sms-body">' +
+          '<p class="sms-lbl">Plano 验证码 · 本机生成</p>' +
+          '<p class="sms-code" id="smsDigits">------</p>' +
+          '<p class="sms-note">不会发送到任何真实手机</p>' +
+        '</div>' +
+        '<div class="sms-foot"><span id="smsLeft">20s 后自动隐藏</span><span>P-0001</span></div>' +
+        '<div class="sms-bar"><i id="smsBar"></i></div>' +
+      '</div>';
+    el.querySelector('.sms-x').addEventListener('click', hideToast);
+    document.body.appendChild(el);
+    return el;
+  }
+
+  function showToast(code){
+    if(!toast) toast = buildToast();
+    $('#smsDigits', toast).textContent = code.split('').join(' ');
+    var bar = $('#smsBar', toast), left = $('#smsLeft', toast);
+    bar.style.transition = 'none';
+    bar.style.width = '100%';
+    void bar.offsetWidth;
+    bar.style.transition = 'width ' + TOAST_MS + 'ms linear';
+    bar.style.width = '0%';
+    toast.classList.remove('in');
+    void toast.offsetWidth;
+    toast.classList.add('in');
+
+    toastStart = performance.now();
+    toastUntil = Date.now() + TOAST_MS;
+    if(tickId) clearInterval(tickId);
+    tickId = setInterval(function(){
+      var elapsed = performance.now() - toastStart;
+      var remain = Math.max(0, TOAST_MS - elapsed);
+      left.textContent = Math.ceil(remain/1000) + 's 后自动隐藏';
+      if(remain <= 0){ clearInterval(tickId); tickId = null; hideToast(); }
+    }, 120);
+  }
+  function hideToast(){
+    if(!toast) return;
+    toast.classList.remove('in');
+    if(tickId){ clearInterval(tickId); tickId = null; }
+    if(state.sent && !state.verified) setCodeState('发往 <b>' + maskPhone(state.phone) + '</b> · 已隐藏');
+  }
+
+  /* ---------------- send code ---------------- */
+  function sendCode(){
+    clearErr('phone');
+    var raw = els.phone.value.replace(/\s|-/g,'');
+    if(!raw){ setErr('phone','请填写手机号'); els.phone.focus(); return false; }
+    if(!validPhone(raw)){ setErr('phone','手机号看起来不对，应为 11 位、以 1 开头'); els.phone.focus(); return false; }
+
+    state.phone = raw;
+    els.phone.value = raw;
+    state.code = String(Math.floor(100000 + Math.random()*900000));
+    state.codeExpiresAt = Date.now() + CODE_TTL;
+    state.sent = true;
+    state.cooldownEnd = Date.now() + TOAST_MS;
+
+    showToast(state.code);
+    startCooldown();
+    els.phoneEcho.textContent = maskPhone(raw);
+    setCodeState('发往 <b>' + maskPhone(raw) + '</b> · 已生成');
+    return true;
+  }
+
+  var coolId = null;
+  function startCooldown(){
+    updateCooldown();
+    if(coolId) return;
+    coolId = setInterval(updateCooldown, 200);
+  }
+  function updateCooldown(){
+    var left = Math.max(0, state.cooldownEnd - Date.now());
+    var sec = Math.ceil(left/1000);
+    if(els.resend){
+      els.resend.disabled = left > 0;
+      els.resend.innerHTML = left > 0 ? '重新获取验证码（' + sec + 's）' : '重新获取验证码';
+    }
+    if(els.getCode){
+      els.getCode.disabled = left > 0;
+      els.getCode.textContent = left > 0 ? '等待 ' + sec + 's' : '获取验证码';
+    }
+  }
+
+  /* ---------------- step 2 ---------------- */
+  function submitStep2(){
+    clearErr('agree'); clearErr('phone');
+    var ok = true;
+    if(!els.agree.checked){ setErr('agree','请先读完通知并勾选同意'); ok = false; }
+    if(!validPhone(els.phone.value)){
+      setErr('phone', els.phone.value.trim() ? '手机号看起来不对，应为 11 位、以 1 开头' : '请填写手机号');
+      ok = false;
+    }
+    if(!ok){ var bad = $('.bad'); if(bad) bad.scrollIntoView({behavior:'smooth',block:'center'}); return; }
+
+    state.phone = els.phone.value.replace(/\s|-/g,'');
+    els.phoneEcho.textContent = maskPhone(state.phone);
+    goStep(3);
+    if(!state.sent || Date.now() > state.codeExpiresAt) sendCode();
+    setTimeout(function(){ els.codeInputs[0].focus({preventScroll:true}); }, 380);
+  }
+
+  /* ---------------- code input ---------------- */
+  function codeValue(){ return els.codeInputs.map(function(i){ return i.value; }).join(''); }
+  function setCodeState(text, bad){
+    var el = $('#codeState');
+    if(!el) return;
+    el.innerHTML = text;
+  }
+  function showCodeMsg(msg){
+    var s = els.codeMsg.firstElementChild;
+    s.textContent = msg;
+    els.codeMsg.classList.add('on');
+  }
+  function hideCodeMsg(){
+    els.codeMsg.classList.remove('on');
+    els.codeRow.classList.remove('bad');
+  }
+  function shakeCode(){
+    els.codeRow.classList.remove('bad'); void els.codeRow.offsetWidth; els.codeRow.classList.add('bad');
+  }
+
+  els.codeInputs.forEach(function(inp, idx){
+    inp.addEventListener('input', function(){
+      inp.value = inp.value.replace(/\D/g,'').slice(0,1);
+      inp.classList.toggle('filled', !!inp.value);
+      hideCodeMsg();
+      if(inp.value && idx < 5) els.codeInputs[idx+1].focus();
+      if(idx === 5 && inp.value && codeValue().length === 6) setTimeout(verifyCode, 240);
+    });
+    inp.addEventListener('keydown', function(e){
+      if(e.key === 'Backspace' && !inp.value && idx > 0){
+        els.codeInputs[idx-1].focus();
+        els.codeInputs[idx-1].value = '';
+        els.codeInputs[idx-1].classList.remove('filled');
+      }
+      if(e.key === 'ArrowLeft' && idx > 0) els.codeInputs[idx-1].focus();
+      if(e.key === 'ArrowRight' && idx < 5) els.codeInputs[idx+1].focus();
+      if(e.key === 'Enter') verifyCode();
+    });
+    inp.addEventListener('paste', function(e){
+      e.preventDefault();
+      var digits = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g,'').slice(0,6);
+      if(!digits) return;
+      digits.split('').forEach(function(d,i){
+        if(els.codeInputs[i]){ els.codeInputs[i].value = d; els.codeInputs[i].classList.add('filled'); }
+      });
+      var last = Math.min(digits.length, 6) - 1;
+      els.codeInputs[last].focus();
+      if(digits.length === 6) setTimeout(verifyCode, 180);
+    });
+    inp.addEventListener('focus', function(){ inp.select(); });
+  });
+
+  /* ---------------- verify ---------------- */
+  function verifyCode(){
+    if(state.verified) return;
+    var v = codeValue();
+
+    if(!state.sent){ showCodeMsg('请先点「获取验证码」，验证码会出现在屏幕上方'); shakeCode(); return; }
+    if(Date.now() > state.codeExpiresAt){ showCodeMsg('验证码已失效，请重新获取'); shakeCode(); return; }
+    if(v.length < 6){ showCodeMsg('请输入完整的 6 位数字'); shakeCode(); return; }
+    if(v !== state.code){
+      showCodeMsg(Date.now() > toastUntil
+        ? '验证码已隐藏。请凭刚才的 6 位数字输入，或点「重新获取验证码」'
+        : '验证码不正确，请对照屏幕上方的数字');
+      shakeCode();
+      return;
+    }
+
+    state.verified = true;
+    // 清空错误
+    Object.keys(mapping).forEach(clearErr);
+    hideCodeMsg();
+    success();
+  }
+
+  function maskMail(email){
+    var parts = email.split('@');
+    var u = parts[0] || '', d = parts[1] || '';
+    var shown = u.length <= 2 ? u.slice(0,1) + '*' : u.slice(0,2) + '***';
+    return shown + '@' + d;
+  }
+  function maskPhone(p){ return p.slice(0,3) + ' **** ' + p.slice(-4); }
+
+  /* ---------------- success ---------------- */
+  function success(){
+    $('#veilName').textContent = state.name;
+    hideToast();
+    els.veil.classList.add('in');
+    els.veil.setAttribute('aria-hidden','false');
+    setTimeout(function(){
+      document.body.classList.add('hub-open');
+      els.hub.setAttribute('aria-hidden','false');
+      $('#hubName').textContent = state.name;
+      $('#hubName2').textContent = state.name;
+      $('#hubMail').textContent = maskMail(state.email);
+      $('#hubPhone').textContent = maskPhone(state.phone);
+      window.scrollTo(0,0);
+      setTimeout(function(){
+        els.veil.classList.remove('in');
+        els.veil.setAttribute('aria-hidden','true');
+      }, 420);
+    }, 1250);
+  }
+
+  function logout(){
+    state = { step:1, name:'', email:'', phone:'', code:'', codeExpiresAt:0, sent:false, cooldownEnd:0, verified:false };
+    document.body.classList.remove('hub-open');
+    els.hub.setAttribute('aria-hidden','true');
+    els.name.value = ''; els.email.value = ''; els.phone.value = '';
+    els.agree.checked = false; els.agree.disabled = true;
+    els.notice.classList.remove('done');
+    noticeUnlocked = false;
+    $('#scrollHint').innerHTML = '向下滚动阅读全文 <b>↓</b>';
+    $('#scrollHint').style.setProperty('--p','0%');
+    els.codeInputs.forEach(function(i){ i.value = ''; i.classList.remove('filled'); });
+    hideToast();
+    clearAllErrors();
+    els.bar.style.width = '33.333%';
+    goStep(1);
+    setTimeout(function(){ els.name.focus({preventScroll:true}); }, 200);
+  }
+
+  /* ---------------- wiring ---------------- */
+  $('#next1').addEventListener('click', submitStep1);
+  els.name.addEventListener('input', function(){ clearErr('name'); });
+  els.email.addEventListener('input', function(){ clearErr('email'); });
+  [els.name, els.email].forEach(function(inp){
+    inp.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); submitStep1(); } });
+  });
+
+  els.agree.addEventListener('change', function(){
+    if(els.agree.checked) clearErr('agree');
+    if(els.agree.checked && !noticeUnlocked) unlockNotice();
+  });
+  els.phone.addEventListener('input', function(){
+    els.phone.value = els.phone.value.replace(/\D/g,'').slice(0,11);
+    clearErr('phone');
+  });
+  els.getCode.addEventListener('click', function(){ sendCode(); });
+  $('#next2').addEventListener('click', submitStep2);
+  $('#back1').addEventListener('click', function(){ goStep(1); });
+  $('#back0').addEventListener('click', function(){ goStep(1); });
+  $('#back2').addEventListener('click', function(){ goStep(2); setTimeout(function(){ els.phone.focus(); }, 300); });
+  $('#resend').addEventListener('click', function(){ if(!$('#resend').disabled) sendCode(); });
+  $('#verify').addEventListener('click', verifyCode);
+  $('#logout').addEventListener('click', logout);
+
+  // 通知内容不足一屏时直接解锁
+  function initNotice(){
+    if(!els.notice.offsetParent) return;
+    var b = els.noticeBody;
+    if(b.scrollHeight <= b.clientHeight + 8){ unlockNotice(); return; }
+    checkNoticeScroll();
+  }
+
+  window.addEventListener('load', function(){
+    initNotice();
+    setTimeout(function(){ if(!document.body.classList.contains('hub-open')) els.name.focus({preventScroll:true}); }, 500);
+  });
+  window.addEventListener('resize', initNotice);
+})();
+</script>
+</body>
+</html>
